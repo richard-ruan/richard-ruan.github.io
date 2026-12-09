@@ -1,0 +1,238 @@
+/* Site theme: TMSCA-inspired pastel palette on dark (white page, warm gray ink, pastel tiles) + flat, non-template details.
+   Pastels: pink #f2849e, blue #7ecaf6, teal #7bd0c1, magenta #c75b9b, lavender #ae85ca, periwinkle #8499e7 */
+html:root:not([data-x]) {
+  --ink: 236, 236, 236;
+  --acc: 126, 202, 246;
+  --acc-green: 123, 208, 193; --acc-pink: 242, 132, 158; --acc-purple: 174, 133, 202;
+  --acc-tint: 126, 202, 246; --acc-green-tint: 123, 208, 193; --acc-pink-tint: 242, 132, 158; --acc-purple-tint: 174, 133, 202;
+  --glass-fill: #1b1b1e; --glass-fill-hover: #1f1f22; --glass-head: #19191c;
+  --glass-edge: #2c2c30; --glass-highlight: transparent; --glass-shadow: none; --glass-shadow-hover: none;
+  --glass-bg: #1b1b1e; --glass-border: #2c2c30; --glass-hover: #1f1f22;
+  --panel-radius: 4px;
+  --tl-line: #4a4a4e; --tl-dot: #6a6a6e;
+  --p1: #f2849e; --p2: #7ecaf6; --p3: #7bd0c1; --p4: #c75b9b; --p5: #ae85ca; --p6: #8499e7;
+}
+html body { background: #141416 !important; background-image: none !important; }
+body *, body *::before, body *::after { box-shadow: none !important; text-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.view-enter { animation: none !important; }
+
+/* nav: plain white bar with a hairline, active page underlined in pink */
+.glass-nav { background: #141416 !important; border-bottom: 1px solid #262629 !important; }
+.glass-nav-link { background: none !important; border: 0 !important; border-radius: 0 !important; }
+.glass-nav-link[aria-current="page"], .glass-nav-link.active { text-decoration: underline; text-decoration-color: var(--p1); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+
+/* body links: gray ink with a colored underline, the way the reference treats links */
+.bio-link, main a:not([data-loc*="Landing.tsx:371"]):not([data-loc*="Home.tsx:458"]) { text-decoration-color: rgba(126,202,246,.9) !important; }
+
+/* homepage: Email / LinkedIn / Scholar as outlined buttons with spaced caps (reference buttons) */
+[data-loc="client/src/pages/Landing.tsx:285"], [data-loc="client/src/pages/Landing.tsx:171"] {
+  background: none !important; border: 2px solid #d0d0d0 !important; border-radius: 4px !important;
+  color: #e6e6e6 !important; text-transform: uppercase; letter-spacing: .3em; font-weight: 800 !important; font-size: 10.5px !important;
+}
+[data-loc="client/src/pages/Landing.tsx:285"] svg, [data-loc="client/src/pages/Landing.tsx:171"] svg { display: none !important; }
+[data-loc="client/src/pages/Landing.tsx:285"]:hover, [data-loc="client/src/pages/Landing.tsx:171"]:hover { border-color: var(--p1) !important; color: var(--p1) !important; }
+[data-loc="client/src/pages/Landing.tsx:235"] { border-radius: 4px !important; }
+
+/* homepage quick links: solid pastel tiles with white spaced caps */
+.qlink-icon, [data-loc="client/src/pages/Landing.tsx:371"] svg { display: none !important; }
+[data-loc="client/src/pages/Landing.tsx:371"] { border: 0 !important; color: #fff !important; }
+[data-loc="client/src/pages/Landing.tsx:371"] * { color: #fff !important; }
+[data-loc="client/src/pages/Landing.tsx:371"] [data-loc="client/src/pages/Landing.tsx:421"] > :first-child,
+[data-loc="client/src/pages/Landing.tsx:371"] span:first-child { text-transform: uppercase; letter-spacing: .3em; font-weight: 900 !important; }
+a[href="/research"][data-loc="client/src/pages/Landing.tsx:371"] { background: var(--p3) !important; }
+a[href="/publications"][data-loc="client/src/pages/Landing.tsx:371"] { background: var(--p2) !important; }
+a[href="/presentations"][data-loc="client/src/pages/Landing.tsx:371"] { background: var(--p5) !important; }
+a[href="/awards"][data-loc="client/src/pages/Landing.tsx:371"] { background: var(--p1) !important; }
+[data-loc="client/src/pages/Landing.tsx:371"]:hover { filter: brightness(1.05); }
+
+/* tags: quiet gray text, separated by dots */
+.award-tag, [data-loc="client/src/pages/Research.tsx:350"] {
+  background: none !important; border: 0 !important; padding: 0 !important;
+  text-transform: none !important; letter-spacing: 0 !important; color: #9a9a9a !important; font-size: 13px !important;
+}
+.award-tag + .award-tag::before { content: "·"; margin: 0 6px 0 -2px; color: #555; }
+[data-loc="client/src/pages/Research.tsx:388"], .awards-window a {
+  background: none !important; border: 0 !important; padding: 0 !important; margin-right: 10px;
+  color: #8fd0f8 !important; text-decoration: underline; text-underline-offset: 3px;
+}
+[data-loc="client/src/pages/Research.tsx:388"] svg, .awards-window a svg { display: none !important; }
+
+/* Publications, paper view: reference-style tiles, pastel overlay over the first page,
+   journal + year in white spaced caps; overlay lifts on hover. No X lines. */
+[data-loc="client/src/pages/Home.tsx:550"] { gap: 16px !important; }
+[data-loc="client/src/pages/Home.tsx:458"] { position: relative; border: 0 !important; border-radius: 4px !important; background: #1b1b1e !important; }
+[data-loc="client/src/pages/Home.tsx:480"] { display: none !important; }
+[data-loc="client/src/pages/Home.tsx:483"] { aspect-ratio: 1 / 1 !important; position: relative; }
+[data-loc="client/src/pages/Home.tsx:493"] { filter: grayscale(.2) !important; }
+[data-loc="client/src/pages/Home.tsx:483"]::after { content: ""; position: absolute; inset: 0; background: var(--tile, var(--p2)); opacity: .8; transition: opacity .35s ease !important; }
+[data-loc="client/src/pages/Home.tsx:458"]:hover [data-loc="client/src/pages/Home.tsx:483"]::after { opacity: .12; }
+[data-loc="client/src/pages/Home.tsx:510"] {
+  position: absolute; inset: 0; z-index: 1; border: 0 !important; padding: 24px !important;
+  display: flex !important; justify-content: center; align-items: center; text-align: center; pointer-events: none;
+  transition: opacity .35s ease !important;
+}
+[data-loc="client/src/pages/Home.tsx:458"]:hover [data-loc="client/src/pages/Home.tsx:510"] { opacity: 0; }
+[data-loc="client/src/pages/Home.tsx:519"] { display: none !important; }
+[data-loc="client/src/pages/Home.tsx:530"] { color: #fff !important; font-size: 15px !important; font-weight: 900 !important; text-transform: uppercase; letter-spacing: .3em; line-height: 1.5; }
+[data-loc="client/src/pages/Home.tsx:550"] > :nth-child(6n+1) { --tile: var(--p1); }
+[data-loc="client/src/pages/Home.tsx:550"] > :nth-child(6n+2) { --tile: var(--p2); }
+[data-loc="client/src/pages/Home.tsx:550"] > :nth-child(6n+3) { --tile: var(--p3); }
+[data-loc="client/src/pages/Home.tsx:550"] > :nth-child(6n+4) { --tile: var(--p4); }
+[data-loc="client/src/pages/Home.tsx:550"] > :nth-child(6n+5) { --tile: var(--p5); }
+[data-loc="client/src/pages/Home.tsx:550"] > :nth-child(6n+6) { --tile: var(--p6); }
+[data-loc="client/src/pages/Landing.tsx:408"], [data-loc="client/src/pages/Landing.tsx:445"] { display: none !important; }
+[data-loc="client/src/pages/Home.tsx:530"] { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; max-width: 100%; }
+
+/* v3: no full overlay; a darker tinted bar along the bottom with the journal, hidden on hover; tiles 70% height */
+[data-loc="client/src/pages/Home.tsx:483"] { aspect-ratio: 10 / 7 !important; }
+[data-loc="client/src/pages/Home.tsx:483"]::after { display: none !important; }
+[data-loc="client/src/pages/Home.tsx:493"] { filter: none !important; }
+[data-loc="client/src/pages/Home.tsx:510"] {
+  inset: auto 0 0 0 !important; padding: 12px 14px !important;
+  background: color-mix(in srgb, var(--tile, var(--p2)) 62%, #000) !important;
+}
+[data-loc="client/src/pages/Home.tsx:530"] { font-size: 12px !important; letter-spacing: .25em !important; }
+
+/* v4: every bar the same height (room for two lines), colored by the journal's own color:
+   the bundle's journal-color dot is stretched to fill the bar */
+[data-loc="client/src/pages/Home.tsx:510"] {
+  height: 52px; background: none !important; isolation: isolate; overflow: hidden;
+}
+[data-loc="client/src/pages/Home.tsx:519"] {
+  display: block !important; position: absolute; inset: 0; width: auto !important; height: auto !important;
+  border-radius: 0 !important; margin: 0 !important; z-index: -1; opacity: .92;
+}
+[data-loc="client/src/pages/Home.tsx:530"] {
+  font-size: 11px !important; letter-spacing: .2em !important; line-height: 1.45 !important;
+  display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+
+/* v5: Email / LinkedIn / Scholar: normal case, icons back on the left */
+[data-loc="client/src/pages/Landing.tsx:285"], [data-loc="client/src/pages/Landing.tsx:171"] {
+  text-transform: none !important; letter-spacing: .01em !important; font-weight: 600 !important; font-size: 13px !important;
+  display: inline-flex !important; align-items: center; gap: 7px !important;
+}
+[data-loc="client/src/pages/Landing.tsx:285"] svg, [data-loc="client/src/pages/Landing.tsx:171"] svg { display: inline-block !important; width: 14px; height: 14px; flex: none; }
+
+/* v6 Awards: no backing panel; pastel cards by award type, same flat 4px shape as the paper tiles;
+   desktop: 2 or 3 masonry columns (rows don't line up across columns) */
+.awards-window { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+.award-card {
+  --c: var(--p2); background: var(--c) !important; border: 0 !important; border-radius: 4px !important;
+  color: #1d1d20 !important; break-inside: avoid; page-break-inside: avoid;
+}
+.award-card:hover { background: var(--c) !important; filter: brightness(1.05); }
+.award-card:has([data-type="fellowship"])       { --c: var(--p2); }
+.award-card:has([data-type="scholarship"])      { --c: var(--p5); }
+.award-card:has([data-type="poster-award"])     { --c: var(--p3); }
+.award-card:has([data-type="hackathon"])        { --c: var(--p1); }
+.award-card:has([data-type="research-funding"]) { --c: var(--p6); }
+.award-card * { color: #1d1d20 !important; }
+.award-card .award-tag, .award-card .award-date, .award-card li { color: rgba(29,29,32,.72) !important; }
+.award-card .award-tag + .award-tag::before { color: rgba(29,29,32,.45); }
+.award-card .award-link { color: #1d1d20 !important; text-decoration-color: rgba(29,29,32,.5) !important; }
+@media (min-width: 768px) {
+  .awards-window { display: block !important; columns: 2; column-gap: 14px; }
+  .award-card { margin: 0 0 14px !important; }
+}
+@media (min-width: 1200px) { .awards-window { columns: 3; } }
+.award-card li { color: rgba(29,29,32,.86) !important; }
+.award-card li::before, .award-card li::marker { color: rgba(29,29,32,.5) !important; background-color: rgba(29,29,32,.5) !important; }
+
+/* v7: muted award colors (pastels mixed toward a soft gray) */
+.award-card { --mute-to: #a7a7a4; --mute-k: 62%; }
+.award-card:has([data-type="fellowship"])       { --c: color-mix(in srgb, var(--p2) var(--mute-k), var(--mute-to)); }
+.award-card:has([data-type="scholarship"])      { --c: color-mix(in srgb, var(--p5) var(--mute-k), var(--mute-to)); }
+.award-card:has([data-type="poster-award"])     { --c: color-mix(in srgb, var(--p3) var(--mute-k), var(--mute-to)); }
+.award-card:has([data-type="hackathon"])        { --c: color-mix(in srgb, var(--p1) var(--mute-k), var(--mute-to)); }
+.award-card:has([data-type="research-funding"]) { --c: color-mix(in srgb, var(--p6) var(--mute-k), var(--mute-to)); }
+
+/* v8: body text in Source Sans (the reference site's face); headings keep Avenir */
+:root, html:root:not([data-x]) { --font-sans: "Source Sans 3", "Source Sans Pro", Helvetica, sans-serif; }
+body { font-family: var(--font-sans) !important; }
+
+/* Table / Paper switch: two plain text options, the active one underlined (no pill/segmented box) */
+[data-loc="client/src/pages/Home.tsx:164"] { border: 0 !important; background: none !important; border-radius: 0 !important; gap: 18px; overflow: visible !important; }
+[data-loc="client/src/pages/Home.tsx:178"] {
+  background: none !important; padding: 4px 0 !important; border-radius: 0 !important; font-size: 13px !important;
+  color: rgba(var(--ink), .5) !important;
+}
+[data-loc="client/src/pages/Home.tsx:178"][style*="0.92)"] {
+  color: rgba(var(--ink), .95) !important; text-decoration: underline; text-decoration-color: var(--p1);
+  text-decoration-thickness: 2px; text-underline-offset: 6px;
+}
+[data-loc="client/src/pages/Home.tsx:178"]:hover { color: rgba(var(--ink), .9) !important; }
+[data-loc="client/src/pages/Home.tsx:178"] { border: 0 !important; }
+
+/* v9: profile photo uses the same 4px corners as the cards (frame + image, desktop and phone layouts) */
+[data-loc^="client/src/pages/Landing.tsx"]:has(> img), [data-loc^="client/src/pages/Landing.tsx"] > img { border-radius: 4px !important; }
+/* research logo tiles: same 4px corners */
+[data-loc="client/src/pages/Research.tsx:286"] { border-radius: 4px !important; }
+
+/* v10 Awards: colors pulled toward the dark background, white text */
+.award-card { --mute-to: #1b1b1e; --mute-k: 30%; }
+.award-card * { color: #f4f4f4 !important; }
+.award-card .award-tag, .award-card .award-date { color: rgba(255,255,255,.66) !important; }
+.award-card li { color: rgba(255,255,255,.82) !important; }
+.award-card li::before, .award-card li::marker { color: rgba(255,255,255,.45) !important; background-color: rgba(255,255,255,.45) !important; }
+.award-card .award-tag + .award-tag::before { color: rgba(255,255,255,.35); }
+.award-card .award-link { color: #f4f4f4 !important; text-decoration-color: rgba(255,255,255,.45) !important; }
+
+/* v11: homepage bio fully justified (all widths), with hyphenation to avoid wide gaps */
+[data-loc="client/src/pages/Landing.tsx:212"], [data-loc="client/src/pages/Landing.tsx:212"] ~ p {
+  text-align: justify !important; text-align-last: left !important; hyphens: auto; -webkit-hyphens: auto;
+}
+
+/* v12: one text face. Page headings (h1–h6) stay Avenir; everything else is Source Sans */
+:root, html:root:not([data-x]) { --font-mono: var(--font-sans); }
+body *:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6):not(svg):not(svg *) { font-family: var(--font-sans) !important; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-display) !important; }
+
+/* v13 Presentations: type shown as a plain word in the table's first column, no tinted pill */
+[data-loc="client/src/pages/Presentations.tsx:230"] {
+  background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important;
+  font-size: 14px !important; font-weight: 400 !important; letter-spacing: 0 !important; text-transform: none !important;
+  color: rgba(var(--ink), .62) !important;
+}
+
+/* v14 Presentations: rows/cards tinted by type like the award cards, label in that type's pastel */
+[data-loc="client/src/pages/Presentations.tsx:396"],
+[data-loc="client/src/pages/Presentations.tsx:253"] { --pc: var(--p2); background: color-mix(in srgb, var(--pc) 30%, #1b1b1e) !important; border-color: transparent !important; }
+:is([data-loc="client/src/pages/Presentations.tsx:396"],[data-loc="client/src/pages/Presentations.tsx:253"]):has([style*="rgba(var(--acc-tint)"])       { --pc: var(--p2); }
+:is([data-loc="client/src/pages/Presentations.tsx:396"],[data-loc="client/src/pages/Presentations.tsx:253"]):has([style*="acc-green-tint"]) { --pc: var(--p3); }
+:is([data-loc="client/src/pages/Presentations.tsx:396"],[data-loc="client/src/pages/Presentations.tsx:253"]):has([style*="acc-pink-tint"])  { --pc: var(--p1); }
+[data-loc="client/src/pages/Presentations.tsx:230"] { color: var(--pc) !important; font-weight: 600 !important; }
+[data-loc="client/src/pages/Presentations.tsx:253"] { border-bottom: 4px solid #141416 !important; }
+html body [data-loc="client/src/pages/Presentations.tsx:396"][data-loc],
+html body [data-loc="client/src/pages/Presentations.tsx:253"][data-loc] { background: color-mix(in srgb, var(--pc) 30%, #1b1b1e) !important; }
+
+/* v15 Papers: subtle journal-color mask over the page (the bundle's journal-color strip, stretched),
+   solid + muted journal bars */
+[data-loc="client/src/pages/Home.tsx:480"] {
+  display: block !important; position: absolute; inset: 0; height: auto !important; z-index: 1;
+  opacity: .22; pointer-events: none; filter: saturate(.7); transition: opacity .35s ease !important;
+}
+[data-loc="client/src/pages/Home.tsx:458"]:hover [data-loc="client/src/pages/Home.tsx:480"] { opacity: 0; }
+[data-loc="client/src/pages/Home.tsx:510"] { z-index: 2 !important; }
+[data-loc="client/src/pages/Home.tsx:519"] { opacity: 1 !important; filter: saturate(.55) brightness(.78); }
+
+/* v16 Presentations table view: no type colors (cards keep them) */
+html body [data-loc="client/src/pages/Presentations.tsx:253"][data-loc] { background: transparent !important; border-bottom: 1px solid #262629 !important; }
+/* table keeps the colored type label, just no row tint */
+
+/* v17 Publications table: no pill buttons. "View" is a plain underlined link, copy is a bare icon, no journal dots */
+[data-loc="client/src/pages/Home.tsx:360"] {
+  background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important;
+  font-size: 13px !important; font-weight: 400 !important; color: #8fd0f8 !important;
+  text-decoration: underline; text-decoration-color: rgba(143,208,248,.5); text-underline-offset: 3px;
+}
+[data-loc="client/src/pages/Home.tsx:385"] { display: none !important; }
+[data-loc="client/src/pages/Home.tsx:239"] { background: none !important; border: 0 !important; border-radius: 0 !important; opacity: .55; }
+[data-loc="client/src/pages/Home.tsx:239"]:hover { opacity: 1; }
+[data-loc="client/src/pages/Home.tsx:330"] { display: none !important; }
+
+/* v18 homepage quick links: darker pastel tiles so white text has enough contrast */
+a[href="/research"][data-loc="client/src/pages/Landing.tsx:371"]      { background: color-mix(in srgb, var(--p3) 52%, #141416) !important; }
+a[href="/publications"][data-loc="client/src/pages/Landing.tsx:371"]  { background: color-mix(in srgb, var(--p2) 52%, #141416) !important; }
+a[href="/presentations"][data-loc="client/src/pages/Landing.tsx:371"] { background: color-mix(in srgb, var(--p5) 52%, #141416) !important; }
+a[href="/awards"][data-loc="client/src/pages/Landing.tsx:371"]        { background: color-mix(in srgb, var(--p1) 52%, #141416) !important; }
