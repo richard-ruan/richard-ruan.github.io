@@ -236,3 +236,15 @@ a[href="/research"][data-loc="client/src/pages/Landing.tsx:371"]      { backgrou
 a[href="/publications"][data-loc="client/src/pages/Landing.tsx:371"]  { background: color-mix(in srgb, var(--p2) 52%, #141416) !important; }
 a[href="/presentations"][data-loc="client/src/pages/Landing.tsx:371"] { background: color-mix(in srgb, var(--p5) 52%, #141416) !important; }
 a[href="/awards"][data-loc="client/src/pages/Landing.tsx:371"]        { background: color-mix(in srgb, var(--p1) 52%, #141416) !important; }
+
+/* Awards: equal-height columns (layout computed by awards-balance.js) */
+@media (min-width: 768px) {
+  .awards-window.aw-flex { display: flex !important; flex-direction: column; flex-wrap: wrap; align-content: flex-start; gap: 14px; columns: auto; }
+  .awards-window.aw-flex > .award-card { width: var(--aw-col); margin: 0 !important; flex: 1 0 auto; box-sizing: border-box; }
+  .awards-window.aw-measure { flex-wrap: nowrap; height: auto !important; }
+  .awards-window.aw-measure > .award-card { flex-grow: 0; }
+}
+
+/* Research: lift timeline cards further off the page background */
+html body [data-loc="client/src/pages/Research.tsx:270"][data-loc] { background: #232327 !important; border-color: #34343a !important; }
+html body [data-loc="client/src/pages/Research.tsx:270"][data-loc]:hover { background: #28282d !important; border-color: #3c3c43 !important; }
