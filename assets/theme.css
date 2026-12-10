@@ -248,3 +248,53 @@ a[href="/awards"][data-loc="client/src/pages/Landing.tsx:371"]        { backgrou
 /* Research: lift timeline cards further off the page background */
 html body [data-loc="client/src/pages/Research.tsx:270"][data-loc] { background: #232327 !important; border-color: #34343a !important; }
 html body [data-loc="client/src/pages/Research.tsx:270"][data-loc]:hover { background: #28282d !important; border-color: #3c3c43 !important; }
+
+/* ===== Light mode: same flat pastel style on a warm white page ===== */
+html[data-theme="light"]:root:not([data-x]) {
+  --ink: 32, 32, 36; --shade: 247, 247, 245;
+  --acc: 31, 118, 170;
+  --acc-green: 26, 128, 110; --acc-pink: 190, 60, 95; --acc-purple: 120, 80, 160;
+  --acc-tint: 126, 202, 246; --acc-green-tint: 123, 208, 193; --acc-pink-tint: 242, 132, 158; --acc-purple-tint: 174, 133, 202;
+  --glass-fill: #ffffff; --glass-fill-hover: #ffffff; --glass-head: #f1f1ee;
+  --glass-edge: #e2e2de; --glass-bg: #ffffff; --glass-border: #e2e2de; --glass-hover: #ffffff;
+  --tl-line: #c8c8c4; --tl-dot: #a8a8a4;
+  --jto: #000000; --jmix: 78%;
+}
+html[data-theme="light"] body { background: #f7f7f5 !important; color: #202024; }
+html[data-theme="light"] .glass-nav { background: #f7f7f5 !important; border-bottom-color: #e2e2de !important; }
+html[data-theme="light"] .bio-link, html[data-theme="light"] main a:not([data-loc*="Landing.tsx:371"]):not([data-loc*="Home.tsx:458"]) { text-decoration-color: rgba(31,118,170,.6) !important; }
+
+html[data-theme="light"] [data-loc="client/src/pages/Landing.tsx:285"],
+html[data-theme="light"] [data-loc="client/src/pages/Landing.tsx:171"] { border-color: #3a3a3e !important; color: #2a2a2e !important; background: none !important; }
+html[data-theme="light"] [data-loc="client/src/pages/Landing.tsx:285"]:hover,
+html[data-theme="light"] [data-loc="client/src/pages/Landing.tsx:171"]:hover { border-color: #d0607e !important; color: #c04b6c !important; }
+
+html[data-theme="light"] a[href="/research"][data-loc="client/src/pages/Landing.tsx:371"]      { background: color-mix(in srgb, var(--p3) 62%, #26262b) !important; }
+html[data-theme="light"] a[href="/publications"][data-loc="client/src/pages/Landing.tsx:371"]  { background: color-mix(in srgb, var(--p2) 62%, #26262b) !important; }
+html[data-theme="light"] a[href="/presentations"][data-loc="client/src/pages/Landing.tsx:371"] { background: color-mix(in srgb, var(--p5) 62%, #26262b) !important; }
+html[data-theme="light"] a[href="/awards"][data-loc="client/src/pages/Landing.tsx:371"]        { background: color-mix(in srgb, var(--p1) 62%, #26262b) !important; }
+
+html[data-theme="light"] .award-tag, html[data-theme="light"] [data-loc="client/src/pages/Research.tsx:350"] { color: #6b6b70 !important; }
+html[data-theme="light"] .award-tag + .award-tag::before { color: #b4b4b0; }
+html[data-theme="light"] [data-loc="client/src/pages/Research.tsx:388"],
+html[data-theme="light"] .awards-window a,
+html[data-theme="light"] [data-loc="client/src/pages/Home.tsx:360"] { color: #1f76aa !important; text-decoration-color: rgba(31,118,170,.45) !important; }
+
+html[data-theme="light"] [data-loc="client/src/pages/Home.tsx:458"] { background: #ffffff !important; border: 1px solid #e2e2de !important; }
+
+html[data-theme="light"] body [data-loc="client/src/pages/Research.tsx:270"][data-loc] { background: #ffffff !important; border-color: #e0e0dc !important; }
+html[data-theme="light"] body [data-loc="client/src/pages/Research.tsx:270"][data-loc]:hover { background: #ffffff !important; border-color: #c9c9c4 !important; }
+
+/* awards: light pastel cards, dark text */
+html[data-theme="light"] .award-card { --mute-to: #ffffff; --mute-k: 30%; }
+html[data-theme="light"] .award-card * { color: #1d1d20 !important; }
+html[data-theme="light"] .award-card .award-tag, html[data-theme="light"] .award-card .award-date { color: rgba(29,29,32,.62) !important; }
+html[data-theme="light"] .award-card li { color: rgba(29,29,32,.84) !important; }
+html[data-theme="light"] .award-card li::before, html[data-theme="light"] .award-card li::marker { color: rgba(29,29,32,.4) !important; background-color: rgba(29,29,32,.4) !important; }
+html[data-theme="light"] .award-card .award-tag + .award-tag::before { color: rgba(29,29,32,.35); }
+html[data-theme="light"] .award-card .award-link { color: #1d1d20 !important; text-decoration-color: rgba(29,29,32,.4) !important; }
+
+/* presentations: light pastel cards; type label in a deeper shade of its pastel */
+html[data-theme="light"] body [data-loc="client/src/pages/Presentations.tsx:396"][data-loc] { background: color-mix(in srgb, var(--pc) 22%, #ffffff) !important; }
+html[data-theme="light"] body [data-loc="client/src/pages/Presentations.tsx:253"][data-loc] { background: transparent !important; border-bottom-color: #e2e2de !important; }
+html[data-theme="light"] [data-loc="client/src/pages/Presentations.tsx:230"] { color: color-mix(in srgb, var(--pc) 62%, #000) !important; }
