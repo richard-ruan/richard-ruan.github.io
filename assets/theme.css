@@ -322,3 +322,12 @@ html[data-theme="light"] [data-loc="client/src/pages/Home.tsx:360"], html[data-t
 .awards-window .award-go:hover { background: rgba(255,255,255,.26) !important; }
 html[data-theme="light"] .awards-window .award-go { background: rgba(29,29,32,.09) !important; color: #1d1d20 !important; }
 html[data-theme="light"] .awards-window .award-go:hover { background: rgba(29,29,32,.17) !important; }
+
+/* ===== Tables: slightly larger text, one size and weight across the detail columns ===== */
+html body table th { font-size: 11.75px !important; }
+html body table td { font-size: 13px !important; }
+html body table [data-loc="client/src/pages/Presentations.tsx:264"],
+html body table [data-loc="client/src/pages/Home.tsx:300"] { font-size: 13.5px !important; }
+html body table [data-loc="client/src/pages/Home.tsx:227"] { font-size: 12px !important; }
+/* type label: same size and weight as the other cells; only its color differs */
+html body [data-loc="client/src/pages/Presentations.tsx:253"] [data-loc="client/src/pages/Presentations.tsx:230"] { font-size: 13px !important; font-weight: 400 !important; line-height: inherit !important; }
