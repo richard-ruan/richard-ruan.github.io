@@ -298,3 +298,27 @@ html[data-theme="light"] .award-card .award-link { color: #1d1d20 !important; te
 html[data-theme="light"] body [data-loc="client/src/pages/Presentations.tsx:396"][data-loc] { background: color-mix(in srgb, var(--pc) 22%, #ffffff) !important; }
 html[data-theme="light"] body [data-loc="client/src/pages/Presentations.tsx:253"][data-loc] { background: transparent !important; border-bottom-color: #e2e2de !important; }
 html[data-theme="light"] [data-loc="client/src/pages/Presentations.tsx:230"] { color: color-mix(in srgb, var(--pc) 62%, #000) !important; }
+
+/* ===== Link icons ===== */
+/* Presentations table: type label the same size as the other cells (cards keep theirs) */
+html body [data-loc="client/src/pages/Presentations.tsx:253"] [data-loc="client/src/pages/Presentations.tsx:230"] { font-size: 0.75rem !important; }
+
+/* Publications: bare link icon instead of "View" */
+[data-loc="client/src/pages/Home.tsx:360"], .pub-link {
+  display: inline-flex !important; padding: 4px !important; margin: -4px; background: none !important; border: 0 !important;
+  color: #8fd0f8 !important; text-decoration: none !important;
+}
+html[data-theme="light"] [data-loc="client/src/pages/Home.tsx:360"], html[data-theme="light"] .pub-link { color: #1f76aa !important; }
+
+/* Awards: "About" link as a round icon button in the card's bottom-right corner */
+.award-card { position: relative; }
+.award-card:has(.award-go) .award-main { padding-bottom: 8px; }
+.awards-window .award-go {
+  position: absolute; right: 12px; bottom: 12px; width: 28px; height: 28px; margin: 0 !important; padding: 0 !important;
+  display: flex; align-items: center; justify-content: center; border-radius: 50% !important;
+  background: rgba(255,255,255,.14) !important; color: #f4f4f4 !important; text-decoration: none !important;
+}
+.awards-window .award-go svg { display: block !important; }
+.awards-window .award-go:hover { background: rgba(255,255,255,.26) !important; }
+html[data-theme="light"] .awards-window .award-go { background: rgba(29,29,32,.09) !important; color: #1d1d20 !important; }
+html[data-theme="light"] .awards-window .award-go:hover { background: rgba(29,29,32,.17) !important; }
