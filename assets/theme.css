@@ -331,3 +331,11 @@ html body table [data-loc="client/src/pages/Home.tsx:300"] { font-size: 13.5px !
 html body table [data-loc="client/src/pages/Home.tsx:227"] { font-size: 12px !important; }
 /* type label: same size and weight as the other cells; only its color differs */
 html body [data-loc="client/src/pages/Presentations.tsx:253"] [data-loc="client/src/pages/Presentations.tsx:230"] { font-size: 13px !important; font-weight: 400 !important; line-height: inherit !important; }
+
+/* ===== Paper view on phones and touch screens: no hover effect; mask and journal bar always stay on ===== */
+@media (hover: none), (max-width: 767px) {
+  html body [data-loc="client/src/pages/Home.tsx:458"][data-loc] { transform: none !important; transition: none !important; -webkit-tap-highlight-color: transparent; }
+  html body [data-loc="client/src/pages/Home.tsx:458"] [data-loc="client/src/pages/Home.tsx:480"] { opacity: .22 !important; transition: none !important; }
+  html body [data-loc="client/src/pages/Home.tsx:458"] [data-loc="client/src/pages/Home.tsx:510"] { opacity: 1 !important; transition: none !important; }
+  html body [data-loc="client/src/pages/Home.tsx:458"] [data-loc="client/src/pages/Home.tsx:493"] { transform: none !important; transition: none !important; }
+}
